@@ -2,6 +2,7 @@ package academy.fiveletters;
 
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 public class GameSessionFactory {
     public GameSession startGame(List<String> dictionary, int maxAttempts, long seed) {
@@ -12,6 +13,6 @@ public class GameSessionFactory {
         Random random = new Random(seed);
         int index = random.nextInt(dictionary.size());
 
-        return new GameSession(dictionary.get(index), maxAttempts);
+        return new GameSession(dictionary.get(index), maxAttempts, Set.copyOf(dictionary));
     }
 }
