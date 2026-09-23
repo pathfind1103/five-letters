@@ -22,7 +22,7 @@ public class DictionaryLoader {
                     .map(String::strip)
                     .filter(line -> !line.isEmpty() && !line.startsWith("#"))
                     .map(word -> {
-                        if (!word.matches("[а-я]{5}")) {
+                        if (!WordRules.isValid(word)) {
                             throw new IllegalStateException("Invalid dictionary word: " + word);
                         }
                         return word;
