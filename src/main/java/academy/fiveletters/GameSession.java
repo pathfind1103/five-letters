@@ -55,7 +55,7 @@ public class GameSession {
             status = Status.LOSE;
         }
 
-        return new GuessResult(letterStatuses);
+        return new GuessResult(normalizedGuess, letterStatuses);
     }
 
     public String getAnswer() {
@@ -68,6 +68,14 @@ public class GameSession {
 
     public int getAttemptsUsed() {
         return attemptsUsed;
+    }
+
+    public int getMaxAttempts() {
+        return maxAttempts;
+    }
+
+    public int getRemainingAttempts() {
+        return getMaxAttempts() - getAttemptsUsed();
     }
 
     private void validateGuess(String guess) {
