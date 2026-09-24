@@ -9,8 +9,7 @@ import java.util.function.Supplier;
 public class ConsoleGame {
     private static final int FEW_ATTEMPTS_UPPER_BOUND = 4;
     private final Supplier<GameSession> sessionSupplier;
-    private final BufferedReader reader =
-            new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
+    private final BufferedReader reader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
 
     public ConsoleGame(Supplier<GameSession> sessionSupplier) {
         this.sessionSupplier = sessionSupplier;
