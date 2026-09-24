@@ -27,7 +27,7 @@ class LetterMatchingTest {
                 LetterStatus.ABSENT,
                 LetterStatus.ABSENT,
                 LetterStatus.PRESENT);
-        GuessResult expectedResult = new GuessResult(statuses);
+        GuessResult expectedResult = new GuessResult("арбуз", statuses);
 
         assertEquals(expectedResult, result);
     }
@@ -44,7 +44,7 @@ class LetterMatchingTest {
                 LetterStatus.CORRECT,
                 LetterStatus.CORRECT,
                 LetterStatus.CORRECT);
-        GuessResult expectedResult = new GuessResult(statuses);
+        GuessResult expectedResult = new GuessResult("озеро", statuses);
 
         assertEquals(expectedResult, result);
     }
@@ -61,7 +61,7 @@ class LetterMatchingTest {
                 LetterStatus.ABSENT,
                 LetterStatus.CORRECT,
                 LetterStatus.ABSENT);
-        GuessResult expectedResult = new GuessResult(statuses);
+        GuessResult expectedResult = new GuessResult("оооом", statuses);
 
         assertEquals(expectedResult, result);
     }
@@ -78,7 +78,7 @@ class LetterMatchingTest {
                 LetterStatus.ABSENT,
                 LetterStatus.ABSENT,
                 LetterStatus.ABSENT);
-        GuessResult expectedResult = new GuessResult(statuses);
+        GuessResult expectedResult = new GuessResult("клещи", statuses);
 
         assertEquals(expectedResult, result);
     }
