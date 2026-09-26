@@ -9,32 +9,33 @@ import java.util.function.Supplier;
 public class ConsoleGame {
     private static final int FEW_ATTEMPTS_UPPER_BOUND = 4;
     private final Supplier<GameSession> sessionSupplier;
-    private final BufferedReader reader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
 
     public ConsoleGame(Supplier<GameSession> sessionSupplier) {
         this.sessionSupplier = sessionSupplier;
     }
 
     public void run() throws IOException {
-        while (true) {
-            printMenu();
-            String input = reader.readLine();
+        try (var reader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) {
+            while (true) {
+                printMenu();
+                String input = reader.readLine();
 
-            if (input == null) {
-                return;
-            }
-
-            switch (input) {
-                case "1" -> {
-                    GameSession gameSession = sessionSupplier.get();
-                    playGame(gameSession);
-                }
-
-                case "2" -> {
+                if (input == null) {
                     return;
                 }
 
-                default -> System.out.println("Неизвестный пункт меню");
+                switch (input) {
+                    case "1" -> {
+                        GameSession gameSession = sessionSupplier.get();
+                        playGame(gameSession, reader);
+                    }
+
+                    case "2" -> {
+                        return;
+                    }
+
+                    default -> System.out.println("Неизвестный пункт меню");
+                }
             }
         }
     }
@@ -45,7 +46,7 @@ public class ConsoleGame {
         System.out.println("2 - Выход");
     }
 
-    private void playGame(GameSession session) throws IOException {
+    private void playGame(GameSession session, BufferedReader reader) throws IOException {
         while (session.getStatus() == Status.IN_PROGRESS) {
             System.out.println("Введите слово:");
             String input = reader.readLine();
@@ -82,11 +83,7 @@ public class ConsoleGame {
         StringBuilder sb = new StringBuilder();
 
         for (LetterStatus status : result.letterStatuses()) {
-            switch (status) {
-                case CORRECT -> sb.append("✅");
-                case PRESENT -> sb.append("\uD83D\uDFE1");
-                case ABSENT -> sb.append("❌");
-            }
+            sb.append(status.getSymbol());
         }
 
         sb.append(" ").append(result.guess());
