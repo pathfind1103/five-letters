@@ -1,0 +1,16 @@
+.gradle/
+build/
+out/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+*.class
+*.log
+.env
+.env.*
+*.key
+*.pem
+*.p12
+.DS_Store
